@@ -1,0 +1,30 @@
+name: 'healthcare_claims'
+version: '1.0.0'
+config-version: 2
+
+profile: 'healthcare_claims'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  healthcare_claims:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: analytics
+
+vars:
+  start_date: '2023-01-01'
+  phi_scrub_enabled: true

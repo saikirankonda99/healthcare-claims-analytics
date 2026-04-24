@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fct_claims
+    description: "Fact table of enriched claim events."
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: provider_key
+        tests:
+          - relationships:
+              to: ref('dim_provider')
+              field: provider_key
+
+  - name: provider_scorecard
+    description: "Provider performance metrics vs. specialty peers."
+    columns:
+      - name: provider_key
+        tests: [unique, not_null]
+      - name: outlier_risk_tier
+        tests:
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW']

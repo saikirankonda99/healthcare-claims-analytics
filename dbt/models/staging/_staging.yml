@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_claims
+    description: "Cleaned, PHI-scrubbed claims records."
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: member_key
+        tests: [not_null]
+      - name: provider_key
+        tests: [not_null]
+      - name: billed_amount
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+      - name: service_date
+        tests: [not_null]
+
+  - name: stg_providers
+    columns:
+      - name: provider_key
+        tests: [unique, not_null]
+
+  - name: stg_members
+    columns:
+      - name: member_key
+        tests: [unique, not_null]
